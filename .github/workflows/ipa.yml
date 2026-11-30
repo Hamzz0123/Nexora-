@@ -1,0 +1,39 @@
+name: Build IPA
+on:
+  workflow_dispatch:
+jobs:
+  ios:
+    runs-on: macos-26
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v5
+      - uses: maxim-lobanov/setup-xcode@v1
+        with:
+          xcode-version: latest-stable
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - name: Ekstrak
+        run: unzip -q NEXORA-1.0.0.zip
+      - name: Siapkan proyek
+        working-directory: NEXORA-1.0.0
+        run: |
+          npm ci
+          npx expo prebuild --platform ios
+      - name: Build IPA
+        working-directory: NEXORA-1.0.0
+        run: |
+          set -o pipefail
+          WS=$(ls -d ios/*.xcworkspace | head -n 1)
+          xcodebuild -workspace "$WS" -scheme "$(basename "$WS" .xcworkspace)" \
+            -configuration Release -sdk iphoneos -destination 'generic/platform=iOS' \
+            -archivePath build/app.xcarchive archive \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" > build.log 2>&1 \
+            || { grep -nE "error:|ARCHIVE FAILED" build.log | head -n 40; tail -n 40 build.log; exit 1; }
+          mkdir Payload
+          cp -R build/app.xcarchive/Products/Applications/*.app Payload/
+          zip -qry NEXORA-unsigned.ipa Payload
+      - uses: actions/upload-artifact@v5
+        with:
+          name: NEXORA-ios
+          path: NEXORA-1.0.0/NEXORA-unsigned.ipa
