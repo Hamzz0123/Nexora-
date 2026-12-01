@@ -1,0 +1,30 @@
+name: Build APK
+on:
+  workflow_dispatch:
+jobs:
+  android:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - uses: actions/setup-java@v5
+        with:
+          distribution: zulu
+          java-version: 17
+      - name: Ekstrak
+        run: unzip -q NEXORA-1.0.0.zip
+      - name: Siapkan proyek
+        working-directory: NEXORA-1.0.0
+        run: |
+          npm ci
+          npx expo prebuild --platform android --no-install
+      - name: Build APK
+        working-directory: NEXORA-1.0.0/android
+        run: ./gradlew assembleRelease -PreactNativeArchitectures=arm64-v8a -Pandroid.enableMinifyInReleaseBuilds=false --no-daemon
+      - uses: actions/upload-artifact@v5
+        with:
+          name: NEXORA-android
+          path: NEXORA-1.0.0/android/app/build/outputs/apk/release/app-release.apk
