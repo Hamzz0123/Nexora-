@@ -82,4 +82,4 @@ APK yang ditandatangani dengan kunci debug hanya untuk uji coba.
 
 NEXORA dikembangkan dari **ZYX** karya **Henry Wizzrd** di bawah lisensi MIT.
 
-Copyright (c) 2026 Henry Wizzrd. Teks lisensi lengkap ada di file `LICENSE`, dan wajib disertakan pada setiap salinan proyek.
+Copyright (c) 2026 Hamzz0123. Teks lisensi lengkap ada di file `LICENSE`, dan wajib disertakan pada setiap salinan proyek.
