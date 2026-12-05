@@ -1,8 +1,8 @@
 <div align="center">
 
-<img src="NEXORA-icon.png" width="128" alt="Ikon NEXORA" />
+<img src="HAMZORA-icon.png" width="128" alt="Ikon HAMZORA" />
 
-# NEXORA
+# HAMZORA
 
 **Pemutar musik dengan nuansa piringan hitam untuk iPhone dan Android**
 
@@ -80,6 +80,6 @@ APK yang ditandatangani dengan kunci debug hanya untuk uji coba.
 
 ## 📄 Lisensi
 
-NEXORA dikembangkan dari **ZYX** karya **Henry Wizzrd** di bawah lisensi MIT.
+HAMZORA dikembangkan dari **ZYX** karya **Henry Wizzrd** di bawah lisensi MIT.
 
 Copyright (c) 2026 Hamzz0123. Teks lisensi lengkap ada di file `LICENSE`, dan wajib disertakan pada setiap salinan proyek.

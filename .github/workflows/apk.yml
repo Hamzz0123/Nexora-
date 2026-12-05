@@ -15,16 +15,16 @@ jobs:
           distribution: zulu
           java-version: 17
       - name: Ekstrak
-        run: unzip -q NEXORA-1.0.0.zip
+        run: unzip -q HAMZORA-1.0.0.zip
       - name: Siapkan proyek
-        working-directory: NEXORA-1.0.0
+        working-directory: HAMZORA-1.0.0
         run: |
           npm install --no-audit --no-fund
           npx expo prebuild --platform android --no-install
       - name: Build APK
-        working-directory: NEXORA-1.0.0/android
+        working-directory: HAMZORA-1.0.0/android
         run: ./gradlew assembleRelease -PreactNativeArchitectures=arm64-v8a -Pandroid.enableMinifyInReleaseBuilds=false --no-daemon
       - uses: actions/upload-artifact@v5
         with:
-          name: NEXORA-android
-          path: NEXORA-1.0.0/android/app/build/outputs/apk/release/app-release.apk
+          name: HAMZORA-android
+          path: HAMZORA-1.0.0/android/app/build/outputs/apk/release/app-release.apk

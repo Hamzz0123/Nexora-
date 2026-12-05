@@ -28,22 +28,22 @@ jobs:
           node-version: 22
 
       - name: Extract project
-        run: unzip -q NEXORA-1.0.0.zip
+        run: unzip -q HAMZORA-1.0.0.zip
 
       - name: Install dependencies
-        working-directory: NEXORA-1.0.0
+        working-directory: HAMZORA-1.0.0
         run: npm install --no-audit --no-fund
 
       - name: Expo prebuild
-        working-directory: NEXORA-1.0.0
+        working-directory: HAMZORA-1.0.0
         run: npx expo prebuild --platform ios
 
       - name: Prepare build folders
-        working-directory: NEXORA-1.0.0
+        working-directory: HAMZORA-1.0.0
         run: mkdir -p build Payload
 
       - name: Build iOS archive
-        working-directory: NEXORA-1.0.0
+        working-directory: HAMZORA-1.0.0
         shell: bash
         run: |
           set -euo pipefail
@@ -78,22 +78,22 @@ jobs:
             }
 
       - name: Package IPA
-        working-directory: NEXORA-1.0.0
+        working-directory: HAMZORA-1.0.0
         run: |
           cp -R build/app.xcarchive/Products/Applications/*.app Payload/
-          zip -qry NEXORA-unsigned.ipa Payload
+          zip -qry HAMZORA-unsigned.ipa Payload
 
       - name: Upload IPA
         uses: actions/upload-artifact@v5
         with:
-          name: NEXORA-ios
-          path: NEXORA-1.0.0/NEXORA-unsigned.ipa
+          name: HAMZORA-ios
+          path: HAMZORA-1.0.0/HAMZORA-unsigned.ipa
           if-no-files-found: error
 
       - name: Upload build logs
         if: always()
         uses: actions/upload-artifact@v5
         with:
-          name: NEXORA-build-logs
-          path: NEXORA-1.0.0/build/build.log
+          name: HAMZORA-build-logs
+          path: HAMZORA-1.0.0/build/build.log
           if-no-files-found: ignore
