@@ -80,6 +80,6 @@ APK yang ditandatangani dengan kunci debug hanya untuk uji coba.
 
 ## 📄 Lisensi
 
-HAMZORA dikembangkan dari **ZYX** karya **Henry Wizzrd** di bawah lisensi MIT.
+HAMZORA dibuat oleh **Farham (Hamzzpedia86)**, dikembangkan dari **ZYX** karya **Henry Wizzrd** di bawah lisensi MIT. Pemberitahuan hak cipta asli wajib tetap disertakan.
 
 Copyright (c) 2026 Hamzz0123. Teks lisensi lengkap ada di file `LICENSE`, dan wajib disertakan pada setiap salinan proyek.
